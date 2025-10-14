@@ -1,7 +1,9 @@
-// src/navigation/AppNavigator.tsx
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
+import { RootStackParamList } from "../types/navigation";
+
+const Stack = createStackNavigator<RootStackParamList>();
 
 import SplashScreen from '../screens/Common/Splash';
 import OnboardingScreen from '../screens/Common/OnboardingScreen';
@@ -27,8 +29,11 @@ import CampusDriveDetails from '../screens/Organization/Campus/CampusDriveDetail
 import EditProfileScreen from '../screens/JobSeeker/EditProfileScreen';
 import JobDetailsScreen from '../screens/JobSeeker/JobDetailsScreen';
 import ForgotPassword from '../screens/Common/ForgotPassword.tsx';
-
-const Stack = createStackNavigator();
+// import RemoteScreen from '../screens/JobSeeker/FindJobs/RemoteScreen.tsx';
+// import FullTimeScreen from '../screens/JobSeeker/FindJobs/FullTimeScreen.tsx';
+// import PartTimeScreen from '../screens/JobSeeker/FindJobs/PartTimeScreen.tsx';
+// import InternshipScreen from '../screens/JobSeeker/FindJobs/InternshipScreen.tsx';
+import JobListScreen from '../screens/JobSeeker/FindJobs/JobListScreen.tsx';
 
 const AppNavigator = () => {
   return (
@@ -40,7 +45,7 @@ const AppNavigator = () => {
         <Stack.Screen name="UserRegn" component={UserRegn} />
         <Stack.Screen name="Onboarding" component={OnboardingScreen} />
         <Stack.Screen name="OrganizationRegn" component={OrganizationRegn} />
-        <Stack.Screen name="OrganizationDashboard" component={OrgBottomNavigator} />
+        <Stack.Screen name="OrganizationDashboard" component={OrgDrawerNavigator} />
         <Stack.Screen name="JobseekerDashboard" component={JobseekerBottomNavigator} />
         <Stack.Screen name="OrganizationDrawer" component={OrgDrawerNavigator} />
         <Stack.Screen name="PostJob" component={PostJobScreen} options={{ title: 'Post a Job' }} />
@@ -58,6 +63,12 @@ const AppNavigator = () => {
         <Stack.Screen name="EditProfile" component={EditProfileScreen} options={{ title: 'Edit Profile' }} />
         <Stack.Screen name="JobDetails" component={JobDetailsScreen} />
         <Stack.Screen name="ForgotPassword" component={ForgotPassword} />
+       <Stack.Screen name="JobList" component={JobListScreen} />
+{/* <Stack.Screen name="FullTime" component={FullTimeScreen} />
+<Stack.Screen name="PartTime" component={PartTimeScreen} />
+<Stack.Screen name="Internship" component={InternshipScreen} /> */}
+
+
       </Stack.Navigator>
     </NavigationContainer>
   );

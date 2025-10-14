@@ -15,6 +15,7 @@ import { Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import apiConfig from '../../../context/config';
 
+
 const OrganizationHomeScreen = () => {
   const navigation = useNavigation<any>(); 
   const [jobCount, setJobCount] = useState<number>(0);
@@ -62,12 +63,9 @@ const OrganizationHomeScreen = () => {
     <SafeAreaView style={styles.container}>
       {/* Header */}
       <View style={styles.topHeader}>
-        <TouchableOpacity onPress={() => navigation.toggleDrawer()}>
-          <Image
-            source={require('../../../assets/icons/menu.png')}
-            style={styles.menuIcon}
-          />
-        </TouchableOpacity>
+<TouchableOpacity onPress={() => navigation.toggleDrawer()}>
+  <Image source={require('../../../assets/icons/menu.png')} style={styles.menuIcon} />
+</TouchableOpacity>
         <Text style={styles.screenTitle}>Organization Dashboard</Text>
       </View>
 
@@ -212,12 +210,12 @@ const OrganizationHomeScreen = () => {
   )}
 </View>
 
-        <View style={styles.section}>
+        {/* <View style={styles.section}>
           <Text style={styles.sectionTitle}>Hiring Performance (Weekly)</Text>
           <View style={styles.chartPlaceholder}>
             <Text style={{ color: '#999' }}>📊 Chart Coming Soon...</Text>
           </View>
-        </View>
+        </View> */}
       </ScrollView>
     </SafeAreaView>
   );

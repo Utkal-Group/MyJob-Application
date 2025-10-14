@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import {
   View,
@@ -117,8 +116,8 @@ const handleApply = async (job: Job) => {
     const response = await axios.post(
       `${apiConfig.apiUrl}/jobApplication/apply-job`,
       {
-        job_id: job.id,        // ✅ use job_id instead of jobId
-        resume_url: '',        // ✅ required field
+        job_id: job.id,      
+        resume_url: '',       
       },
       {
         headers: {
@@ -291,7 +290,6 @@ if (Array.isArray(savedJobsData)) {
 };
 
 export default JobSearchScreen;
-
 
 const styles = StyleSheet.create({
   container: {
